@@ -67,7 +67,7 @@ if "__main__" == __name__:
                 category.append(-1) # Nothing
 
         category = pd.Series(category, index=volatility.index)
-        # Plot low volatility
+        
         ax.plot(volatility, color="black")
 
         for i in range(len(volatility) - 1):
@@ -77,7 +77,7 @@ if "__main__" == __name__:
             elif category.iloc[i] == 1:
                 ax.axvspan(volatility.index[i], volatility.index[i + 1],
                             color="yellow", alpha=0.15)
-            elif category.iloc[i] == 2:  # High
+            elif category.iloc[i] == 2:  
                 ax.axvspan(volatility.index[i], volatility.index[i + 1],
                             color="red", alpha=0.15)
 
@@ -101,3 +101,4 @@ if "__main__" == __name__:
         categories[ticker] = category
 
     plt.show()
+
